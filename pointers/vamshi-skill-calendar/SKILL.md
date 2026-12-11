@@ -1,6 +1,6 @@
 ---
 name: "vamshi-skill-calendar"
-description: "Use when Vamshi wants his Google Calendar meetings reviewed: next 7 days, join/skip calls, duplicates, clashes with work slots, pending RSVPs, then clean-up on his approval."
+description: "Use when Vamshi wants his meetings reviewed from Google Calendar, Gmail and WhatsApp: next 7 days, join/skip calls, missing invites, duplicates, clashes, pending RSVPs, then clean-up on his approval."
 ---
 
 # Calendar meeting triage (pointer)

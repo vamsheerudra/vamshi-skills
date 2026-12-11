@@ -7,7 +7,7 @@ Reusable skills in the open **Agent Skills (SKILL.md)** format. One master copy 
 | Skill | What it does |
 |---|---|
 | [vamshi-skill-study](skills/vamshi-skill-study/SKILL.md) | Study any video (YouTube, course recording, webinar, class) chapter by chapter without watching it — from a transcript (txt, docx, pdf, srt, vtt), or get the commands to transcribe a video file first. |
-| [vamshi-skill-calendar](skills/vamshi-skill-calendar/SKILL.md) | Review the next 7 days of Google Calendar: join/skip call on each meeting, duplicates, clashes with work slots, pending RSVPs — then clean up only what Vamshi approves. |
+| [vamshi-skill-calendar](skills/vamshi-skill-calendar/SKILL.md) | Review the next 7 days of meetings from Google Calendar, Gmail and WhatsApp: join/skip call on each meeting, missing invites, duplicates, clashes with work slots, pending RSVPs — then clean up only what Vamshi approves. |
 
 ## Two ways to install
 
