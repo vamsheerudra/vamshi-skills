@@ -6,7 +6,7 @@ Reusable skills in the open **Agent Skills (SKILL.md)** format. One master copy 
 
 | Skill | What it does |
 |---|---|
-| [vamshi-skill-youtube-study](skills/vamshi-skill-youtube-study/SKILL.md) | Study a long YouTube transcript (Telugu / Tenglish / English, auto-captioned) chapter by chapter, without watching the video. |
+| [vamshi-skill-study](skills/vamshi-skill-study/SKILL.md) | Study any video (YouTube, course recording, webinar, class) chapter by chapter without watching it — from a transcript (txt, docx, pdf, srt, vtt), or get the commands to transcribe a video file first. |
 
 ## Two ways to install
 

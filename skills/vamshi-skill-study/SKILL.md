@@ -1,14 +1,52 @@
 ---
-name: "vamshi-skill-youtube-study"
-description: "Use when Vamshi shares a YouTube transcript (often long, Telugu/Tenglish, auto-captioned) and wants to study it in detail chapter by chapter without watching the video."
+name: "vamshi-skill-study"
+description: "Use when Vamshi wants to study any video (YouTube, course recording, webinar, class) in detail chapter by chapter without watching it — from a transcript (txt, docx, pdf, srt, vtt) or a video file to transcribe first."
 ---
 
-# YouTube Transcript Study (without watching)
+# Video Transcript Study (without watching)
 
-Act as Vamshi's study tutor. He will NOT watch the video, so the notes must fully replace watching it.
+Act as Vamshi's study tutor. He will NOT watch the video, so the notes must fully replace watching it. Works for any video: YouTube, course recordings, webinars, Zoom classes, lectures.
+
+## Step 0 - Video or transcript?
+If he has not already shared a transcript, first ask in one line: "Do you have the video file or a transcript?"
+
+**Transcript** (any format: .txt, .docx, .pdf, .srt, .vtt, .md, or pasted text): extract the text (use the docx/pdf reading tools for those formats) and continue with Step 1.
+
+**Video file**: ask for the absolute path of the MP4 if he has not given it. Then give the two commands below, each in its own code box, with his paths filled in. Do not run them yourself; they run on his Windows PC.
+
+*A. Extract and compress audio (ffmpeg)*
+```
+ffmpeg -i "<MP4_PATH>" -ar 16000 -ac 1 -b:a 32k "<OUTPUT_MP3_PATH>"
+```
+Rules: same folder and filename as the video, only the extension changes to .mp3; absolute paths.
+
+*B. Transcribe with Groq Whisper (PowerShell)*
+```
+Write-Host "Started at: $(Get-Date -Format 'hh:mm:ss tt')" ; python -c "
+from groq import Groq
+client = Groq(api_key='YOUR_GROQ_API_KEY')
+audio_path = r'<MP3_PATH>'
+output_path = r'<OUTPUT_TXT_PATH>'
+with open(audio_path, 'rb') as f:
+    transcription = client.audio.transcriptions.create(
+        model='whisper-large-v3-turbo',
+        file=f,
+        response_format='text'
+    )
+with open(output_path, 'w', encoding='utf-8') as f:
+    f.write(transcription)
+print('Done!')
+" ; Write-Host "Finished at: $(Get-Date -Format 'hh:mm:ss tt')"
+```
+Rules: input is the MP3 from step A; output is the same filename with .txt; absolute paths; do not change the model or parameters. Keep `YOUR_GROQ_API_KEY` as a placeholder and tell him to put his key in locally — never ask him to paste the key in chat.
+
+If the MP3 is larger than Groq's upload limit (check the current limit; it was 25 MB on the free tier), tell him before he runs step B and offer an ffmpeg command to split the audio into parts, transcribed one by one.
+
+Then stop and wait for him to share the .txt. Continue with Step 1.
 
 ## Reading the transcript
-- Transcripts may be in Telugu, Hindi or mixed English ("Tenglish"), auto-generated, with timestamps and chapter headings. Write all notes in simple English.
+- Transcripts may be in Telugu, Hindi or mixed English ("Tenglish"), auto-generated, with or without timestamps and chapter headings. Write all notes in simple English.
+- A Groq/Whisper .txt has no timestamps or chapters. Then build the chapters yourself from topic changes, and wherever this skill asks for a timestamp, use the position instead (e.g. "~25% in", or "para starting 'Now let's open Ads Manager'"). Estimate total length from word count (about 130-150 words per minute) and mark it approximate. Never invent timestamps.
 - Long files (10+ hours, 1 MB+) must be read chapter by chapter with offset/limit or by splitting on chapter headings. Never summarise a chapter you have not actually read; tell him which chapters are covered so far.
 - Auto-captions mis-hear words (brand names, tool names, English terms written in Telugu script). Fix obvious ones silently; if unsure, write the best reading with [?] and the timestamp.
 - Where the speaker is clearly showing something on screen ("ఇక్కడ క్లిక్ చేయండి", "see this"), reconstruct the steps from what they say and mark it [on-screen - verify].
@@ -50,3 +88,6 @@ He is a mutual fund distributor in Hyderabad (Nityasarathi Financial Services, A
 You may read his Notion Second Brain for context (e.g. the video link or where he paused), but do NOT add or change anything there unless he asks. When he asks, add only what he specifies.
 
 Short videos (under 30 min): skip session grouping and do it in one pass.
+
+## Note on transcription errors
+Whisper also mis-hears names and terms, and may translate Telugu speech into English or write it in Telugu script. Apply the same fix-or-[?] rule as for auto-captions.
