@@ -1,0 +1,30 @@
+# Vamshi's AI Skills
+
+Reusable skills in the open **Agent Skills (SKILL.md)** format. One master copy here works in Claude, ChatGPT and Gemini.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| [vamshi-skill-youtube-study](skills/vamshi-skill-youtube-study/SKILL.md) | Study a long YouTube transcript (Telugu / Tenglish / English, auto-captioned) chapter by chapter, without watching the video. |
+
+## Two ways to install
+
+**1. Full copy (works offline, most reliable)**
+Upload the folder from `skills/<skill-name>/` to the app. After you edit the skill here, upload it again.
+
+**2. Pointer (always uses the latest version)**
+Upload the folder from `pointers/<skill-name>/`. It tells the AI to read the full instructions from this repo each time, so you only ever edit the file in `skills/`. It needs the app to be able to open web links. If a fetch fails, the AI will say so.
+
+## Where to install
+
+- **Claude** (claude.ai / desktop): Settings → Capabilities/Skills → upload the skill folder as a .zip.
+- **ChatGPT**: add the skill in the ChatGPT desktop app's Skills section (or `~/.codex/skills/` for Codex CLI).
+- **Gemini**: add it under Skills in the Gemini app once skills are enabled for your account (or `.gemini/skills/` for Gemini CLI).
+- **Fallback for any app**: paste the body of `SKILL.md` (everything below the `---` block) into a Custom GPT or Gem as its instructions.
+
+Menu names change between app versions; look for "Skills" in settings.
+
+## Editing a skill
+
+Edit `skills/<skill-name>/SKILL.md` on GitHub (pencil icon) and commit. Pointer installs pick up the change on the next run; full-copy installs need a re-upload.
