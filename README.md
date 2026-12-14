@@ -9,6 +9,7 @@ Reusable skills in the open **Agent Skills (SKILL.md)** format. One master copy 
 | [vamshi-skill-study](skills/vamshi-skill-study/SKILL.md) | Study any video (YouTube, course recording, webinar, class) chapter by chapter without watching it — from a transcript (txt, docx, pdf, srt, vtt), or get the commands to transcribe a video file first. |
 | [vamshi-skill-calendar](skills/vamshi-skill-calendar/SKILL.md) | Review the next 7 days of meetings from Google Calendar, Gmail and WhatsApp: join/skip call on each meeting, missing invites, duplicates, clashes with work slots, pending RSVPs — then clean up only what Vamshi approves. |
 | [vamshi-skill-stock-analysis](skills/vamshi-skill-stock-analysis/SKILL.md) | Analyse an Indian (NSE/BSE) stock for personal investing: fundamentals from Screener.in and news, technicals from Zerodha Kite price history via a bundled Python script, scores out of 10, long-term and positional ratings, and entry, stop-loss, targets and position size. |
+| [vamshi-skill-model-picker](skills/vamshi-skill-model-picker/SKILL.md) | Pick the cheapest Claude model (Haiku / Sonnet / Opus / Fable) and effort level that fits the task, at the start of a chat or mid-chat; says whether to stay in the chat or start fresh, with a copy-ready handoff summary, plus token-saving tips. |
 
 ## Two ways to install
 
